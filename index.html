@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suite de Despachos Académicos · Sandbox Demo (Datos Sintéticos)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #EE8600;
+      --primary-hover: #d47600;
+      --dark: #1e293b;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --warn-bg: #fef2f2;
+      --warn-text: #991b1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 3rem; }
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 1.35rem 2rem;
+      box-shadow: 0 2px 10px rgba(238, 134, 0, 0.25);
+      border-bottom: 4px solid var(--dark);
+    }
+    .header-inner { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .badge { background: rgba(0,0,0,0.22); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.03em; }
+    h1 { font-size: 1.45rem; margin-top: 0.3rem; font-weight: 700; }
+    .subtitle { font-size: 0.9rem; opacity: 0.95; margin-top: 0.15rem; }
+    .tabs { max-width: 1320px; margin: 1.25rem auto 0; padding: 0 1.25rem; display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 0.65rem 1.15rem; border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 8px 8px 0 0; font-weight: 600; font-size: 0.9rem; cursor: pointer; border-bottom: none;
+    }
+    .tab-btn.active { background: var(--dark); color: white; border-color: var(--dark); border-top: 3px solid var(--primary); }
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 1.25rem; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 0 10px 10px 10px; padding: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+    .hidden { display: none; }
+    .two-col { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.5rem; }
+    @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+    .section-title { font-size: 0.95rem; font-weight: 700; color: var(--dark); margin: 1rem 0 0.6rem; border-bottom: 2px solid var(--primary); padding-bottom: 0.25rem; display: inline-block; }
+    .section-wrap { margin-bottom: 0.5rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
+    input, select {
+      width: 100%; padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 0.88rem; color: var(--text); background: #fff;
+    }
+    .rule-box { padding: 0.65rem 0.85rem; border-radius: 6px; font-size: 0.84rem; margin-top: 0.65rem; font-weight: 500; }
+    .rule-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid #a7f3d0; }
+    .rule-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #fecaca; }
+    .preview-paper {
+      background: #fff; border: 1px solid #cbd5e1; border-top: 5px solid var(--primary); padding: 2rem; border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06); font-family: "Georgia", "Times New Roman", serif;
+      line-height: 1.55; font-size: 0.94rem; color: #111827;
+    }
+    .preview-paper p { margin-bottom: 0.85rem; text-align: justify; }
+    .btn {
+      padding: 0.55rem 1rem; border-radius: 6px; border: none; font-weight: 600; font-size: 0.86rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-dark { background: var(--dark); color: white; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .ficha-card {
+      border: 1px solid #e2e8f0; border-left: 6px solid var(--primary); border-radius: 8px; padding: 0.9rem 1rem; margin-bottom: 0.75rem;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;
+    }
+    .tag { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.74rem; font-weight: 600; background: #e2e8f0; color: #334155; }
+    .tag-lic { background: #fef3c7; color: #92400e; }
+    .chain-card { border-left: 6px solid var(--primary); background: #f8fafc; padding: 1rem; border-radius: 0 8px 8px 0; margin-bottom: 1rem; border: 1px solid #e2e8f0; }
+    .chain-step { display: flex; align-items: center; gap: 0.6rem; margin: 0.45rem 0; font-size: 0.9rem; }
+    .alert-banner { background: #fff4e5; border: 1px solid #fed7aa; color: #7c2d12; padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1rem; }
+    .depto-legend { display: flex; flex-wrap: wrap; gap: 0.85rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <span class="badge">SANDBOX · MOTOR DE REGLAS NORMATIVAS & AUTOMATIZACIÓN DOCUMENTAL</span>
+        <h1>Suite de Despachos Académicos · Demo Interactiva</h1>
+        <p class="subtitle">Validación de dedicaciones, régimen de incompatibilidad (24 pts), cadenas de reemplazo y generación por lotes</p>
+      </div>
+      <div style="text-align: right; font-size: 0.82rem; opacity: 0.95;">
+        Base activa: <strong>18 fichas sintéticas</strong><br/>Código cromático por área disciplinar
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('redactor', this)">1. Redactor & Motor Normativo</button>
+    <button class="tab-btn" onclick="switchTab('cadenas', this)">2. Mapa de Cargos Encadenados</button>
+    <button class="tab-btn" onclick="switchTab('fichas', this)">3. Fichas Docentes (18)</button>
+    <button class="tab-btn" onclick="switchTab('tanda', this)">4. Tanda para Exportar (<span id="tanda-count">0</span>)</button>
+  </div>
+
+  <div class="container">
+    <div class="panel">
+      <div class="alert-banner">
+        <strong>Entorno Sandbox (Datos 100% Ficticios):</strong> Seleccioná cualquier docente de la base sintética o modificá los parámetros del cargo para verificar en tiempo real el motor de reglas horarias, el cálculo de puntos de compatibilidad y la redacción administrativa automática.
+      </div>
+
+      <div class="depto-legend">
+        <strong>Bandas de Área Disciplinar:</strong>
+        <span><i class="swatch" style="background:#00529C;"></i>Informática</span>
+        <span><i class="swatch" style="background:#609039;"></i>Biología</span>
+        <span><i class="swatch" style="background:#AA8350;"></i>Geología</span>
+        <span><i class="swatch" style="background:#401581;"></i>Geofísica, Astronomía y Física</span>
+        <span><i class="swatch" style="background:#FBA945;"></i>Matemática y Química</span>
+      </div>
+
+      <!-- TAB 1: REDACTOR -->
+      <div id="tab-redactor" class="two-col">
+        <div>
+          <div class="section-wrap"><div class="section-title">Cargar desde Ficha Sintética (Autocompletar)</div></div>
+          <div class="form-grid">
+            <div>
+              <label>Seleccionar Docente de Prueba</label>
+              <select id="select-docente" onchange="cargarDocente(this.value)"></select>
+            </div>
+            <div>
+              <label>Expediente</label>
+              <input id="f-expte" value="02-2520-2026" oninput="renderDespacho()" />
+            </div>
+            <div>
+              <label>Área / Departamento</label>
+              <input id="f-depto" value="Dpto. de Biología" oninput="renderDespacho()" />
+            </div>
+            <div>
+              <label>Fs. Personal</label>
+              <input id="f-fs" value="9" oninput="renderDespacho()" />
+            </div>
+          </div>
+
+          <div class="section-wrap"><div class="section-title">Docente y Cargo Solicitado</div></div>
+          <div class="form-grid">
+            <div>
+              <label>Título, Apellido y Nombre</label>
+              <input id="f-nombre" value="Lic. GARCÍA, Ana Laura" oninput="renderDespacho()" />
+            </div>
+            <div>
+              <label>ID / Documento (Ficticio)</label>
+              <input id="f-dni" value="31.456.789" oninput="renderDespacho()" />
+            </div>
+            <div>
+              <label>Tipo de Movimiento</label>
+              <select id="f-accion" onchange="renderDespacho()">
+                <option value="DESIGNACIÓN EN CARÁCTER SUPLENTE CONSTITUIDO">Designación Suplente Constituido</option>
+                <option value="DESIGNACIÓN EN CARÁCTER SUPLENTE REEMPLAZANTE">Designación Suplente Reemplazante</option>
+                <option value="DESIGNACIÓN EN CARÁCTER INTERINO">Designación Interino</option>
+                <option value="PRÓRROGA DE DESIGNACIÓN">Prórroga de Designación</option>
+              </select>
+            </div>
+            <div>
+              <label>Jerarquía</label>
+              <select id="f-jerarquia" onchange="renderDespacho()">
+                <option>Prof. Ord. Titular</option>
+                <option>Prof. Ord. Adjunto</option>
+                <option selected>Prof. Ord. JTP</option>
+                <option>Auxiliar de 1ra</option>
+              </select>
+            </div>
+            <div>
+              <label>Dedicación</label>
+              <select id="f-dedicacion" onchange="renderDespacho()">
+                <option value="simple">Simple (10 hs · 6 pts)</option>
+                <option value="semiexclusiva">Semiexclusiva (20 hs · 12 pts)</option>
+                <option value="exclusiva">Exclusiva (40 hs · 24 pts)</option>
+              </select>
+            </div>
+            <div>
+              <label>Código del Cargo</label>
+              <input id="f-codigo" value="23.916/1" oninput="renderDespacho()" />
+            </div>
+            <div>
+              <label>Desde</label>
+              <input id="f-desde" value="01/10/2026" oninput="renderDespacho()" />
+            </div>
+            <div>
+              <label>Hasta</label>
+              <input id="f-hasta" value="31/03/2027" oninput="renderDespacho()" />
+            </div>
+          </div>
+
+          <div class="section-wrap"><div class="section-title">Funciones y Validación de Reglas</div></div>
+          <div class="form-grid">
+            <div>
+              <label>Cátedra / Actividad</label>
+              <input id="f-catedra" value="Procesamiento y Análisis de Datos Biológicos" oninput="renderDespacho()" />
+            </div>
+            <div>
+              <label>Carrera y Plan</label>
+              <input id="f-carrera" value="4to año, 1er cuatrimestre de la Licenciatura en Biología (Plan 2012)" oninput="renderDespacho()" />
+            </div>
+            <div>
+              <label>Horas Semanales Asignadas</label>
+              <input id="f-horas" type="number" value="10" oninput="renderDespacho()" />
+            </div>
+            <div>
+              <label>Puntos Previos Activos (sin licencia)</label>
+              <input id="f-pts-previos" type="number" value="0" oninput="renderDespacho()" />
+            </div>
+          </div>
+
+          <div id="rule-horas" class="rule-box rule-ok">✓ 10 de 10 horas: coincide con la dedicación simple</div>
+          <div id="rule-compat" class="rule-box rule-ok">✓ Compatibilidad horaria: 6 de 24 puntos máximos</div>
+
+          <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="agregarTanda()">+ Agregar a la Tanda</button>
+            <button class="btn btn-outline" onclick="copiarDespacho()">Copiar Texto Formateado</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-wrap"><div class="section-title">Vista Previa del Despacho Generado</div></div>
+          <div id="preview-box" class="preview-paper"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CADENAS DE REEMPLAZO -->
+      <div id="tab-cadenas" class="hidden">
+        <div class="section-wrap"><div class="section-title">Grafo de Cargos Encadenados (Licencias y Suplencias Cascada)</div></div>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem;">
+          Visualización automática de dependencias cuando un docente titular solicita licencia, libera su cargo y desencadena designaciones sucesivas.
+        </p>
+        <div id="cadenas-list"></div>
+      </div>
+
+      <!-- TAB 3: FICHAS -->
+      <div id="tab-fichas" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:1rem; flex-wrap:wrap;">
+          <input id="buscador-fichas" placeholder="Buscar por apellido, departamento o código de cargo..." style="max-width: 420px;" oninput="renderFichas()" />
+          <span style="font-size:0.85rem; color:var(--muted);">Mostrando base sintética anonimizada</span>
+        </div>
+        <div id="fichas-list"></div>
+      </div>
+
+      <!-- TAB 4: TANDA -->
+      <div id="tab-tanda" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <strong>Despachos acumulados en tanda:</strong> <span id="tanda-total-label">0</span>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-dark" onclick="descargarTanda()">Descargar Tanda (.doc / Word)</button>
+            <button class="btn btn-outline" onclick="vaciarTanda()">Vaciar Tanda</button>
+          </div>
+        </div>
+        <div id="tanda-list"><p style="color:var(--muted); font-size:0.9rem;">La tanda está vacía. Redactá un despacho en la pestaña 1 y hacé clic en "+ Agregar a la Tanda".</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function colorUnidad(u) {
+      if (/Inform/i.test(u)) return '#00529C';
+      if (/Biolog|Ciencias Naturales/i.test(u)) return '#609039';
+      if (/Geolog/i.test(u)) return '#AA8350';
+      if (/Geof|Astron|F[ií]sica|Observatorio/i.test(u)) return '#401581';
+      if (/Matem|Qu[ií]mica/i.test(u)) return '#FBA945';
+      return '#EE8600';
+    }
+
+    const FICHAS = [
+      { id: 1, nombre: "Lic. GARCÍA, Ana Laura", dni: "31.456.789", jerarquia: "Prof. Ord. JTP", dedicacion: "simple", caracter: "suplente constituido", codigo: "23.916/1", depto: "Dpto. de Biología", estado: "activo", horas: 10, ptsPrevios: 0, catedra: "Procesamiento y Análisis de Datos Biológicos", carrera: "4to año, 1er cuatrimestre de la Licenciatura en Biología (Plan 2012)" },
+      { id: 2, nombre: "Dr. MENDOZA, Carlos Alberto", dni: "27.812.340", jerarquia: "Prof. Ord. Titular", dedicacion: "exclusiva", caracter: "regular", codigo: "20.114/1", depto: "Dpto. de Informática", estado: "licencia", horas: 40, ptsPrevios: 0, catedra: "Algoritmos y Estructuras de Datos", carrera: "2do año, 1er cuatrimestre de la Lic. en Ciencias de la Computación (Plan 2023)" },
+      { id: 3, nombre: "Mg. RIVAS, Valeria Soledad", dni: "30.945.112", jerarquia: "Prof. Ord. Adjunto", dedicacion: "semiexclusiva", caracter: "suplente reemplazante", codigo: "20.114/1", depto: "Dpto. de Informática", estado: "activo", horas: 20, ptsPrevios: 6, catedra: "Algoritmos y Estructuras de Datos", carrera: "2do año, 1er cuatrimestre de la Lic. en Ciencias de la Computación (Plan 2023)" },
+      { id: 4, nombre: "Mg. RIVAS, Valeria Soledad", dni: "30.945.112", jerarquia: "Prof. Ord. JTP", dedicacion: "simple", caracter: "regular", codigo: "21.402/2", depto: "Dpto. de Informática", estado: "licencia", horas: 10, ptsPrevios: 12, catedra: "Programación Procedural", carrera: "1er año, 2do cuatrimestre de la Lic. en Sistemas de Información (Plan 2023)" },
+      { id: 5, nombre: "Ing. QUIROGA, Martín Esteban", dni: "34.221.876", jerarquia: "Prof. Ord. JTP", dedicacion: "simple", caracter: "suplente reemplazante", codigo: "21.402/2", depto: "Dpto. de Informática", estado: "activo", horas: 10, ptsPrevios: 6, catedra: "Programación Procedural", carrera: "1er año, 2do cuatrimestre de la Lic. en Sistemas de Información (Plan 2023)" },
+      { id: 6, nombre: "Dra. SOSA, Lucía Fernanda", dni: "29.654.321", jerarquia: "Prof. Ord. Adjunto", dedicacion: "exclusiva", caracter: "regular", codigo: "19.880/1", depto: "Dpto. de Geología", estado: "activo", horas: 40, ptsPrevios: 0, catedra: "Petrología Ígnea y Metamórfica", carrera: "3er año, 1er cuatrimestre de la Lic. en Ciencias Geológicas (Plan 2023)" },
+      { id: 7, nombre: "Lic. TORRES, Facundo Nicolás", dni: "36.110.998", jerarquia: "Auxiliar de 1ra", dedicacion: "simple", caracter: "interino", codigo: "24.012/1", depto: "Dpto. de Matemática y Química", estado: "activo", horas: 10, ptsPrevios: 0, catedra: "Análisis Matemático I", carrera: "1er año, 1er cuatrimestre de la Lic. en Geofísica (Plan 2020)" },
+      { id: 8, nombre: "Dr. CASTRO, Hernán Patricio", dni: "25.432.109", jerarquia: "Prof. Ord. Titular", dedicacion: "semiexclusiva", caracter: "regular", codigo: "18.774/2", depto: "Dpto. de Geofísica, Astronomía y Física", estado: "licencia", horas: 20, ptsPrevios: 0, catedra: "Física del Interior Terrestre", carrera: "4to año, 1er cuatrimestre de la Lic. en Geofísica (Plan 2020)" },
+      { id: 9, nombre: "Dra. PÉREZ, Mariana Inés", dni: "32.887.654", jerarquia: "Prof. Ord. Adjunto", dedicacion: "semiexclusiva", caracter: "suplente reemplazante", codigo: "18.774/2", depto: "Dpto. de Geofísica, Astronomía y Física", estado: "activo", horas: 20, ptsPrevios: 6, catedra: "Física del Interior Terrestre", carrera: "4to año, 1er cuatrimestre de la Lic. en Geofísica (Plan 2020)" },
+      { id: 10, nombre: "Lic. VERA, Julieta Belén", dni: "35.776.543", jerarquia: "Prof. Ord. JTP", dedicacion: "simple", caracter: "suplente constituido", codigo: "23.511/1", depto: "Dpto. de Biología", estado: "activo", horas: 10, ptsPrevios: 12, catedra: "Ecología de Poblaciones", carrera: "3er año, 2do cuatrimestre de la Lic. en Biología (Plan 2012)" },
+      { id: 11, nombre: "Dr. NAVARRO, Diego Alejandro", dni: "28.334.512", jerarquia: "Prof. Ord. Titular", dedicacion: "exclusiva", caracter: "interino", codigo: "22.109/1", depto: "Instituto de Investigación en Informática", estado: "activo", horas: 40, ptsPrevios: 0, catedra: "Inteligencia Artificial y Aprendizaje Automático", carrera: "5to año, 1er cuatrimestre de la Lic. en Ciencias de la Computación (Plan 2023)" },
+      { id: 12, nombre: "Prof. LÓPEZ, Gabriela Noemí", dni: "33.112.445", jerarquia: "Prof. Ord. JTP", dedicacion: "semiexclusiva", caracter: "regular", codigo: "20.890/1", depto: "Dpto. de Matemática y Química", estado: "activo", horas: 20, ptsPrevios: 0, catedra: "Química General e Inorgánica", carrera: "1er año, 1er cuatrimestre de la Lic. en Biología (Plan 2012)" },
+      { id: 13, nombre: "Lic. FLORES, Rodrigo Ezequiel", dni: "37.445.678", jerarquia: "Auxiliar de 1ra", dedicacion: "simple", caracter: "suplente constituido", codigo: "24.301/1", depto: "Dpto. de Informática", estado: "activo", horas: 10, ptsPrevios: 0, catedra: "Bases de Datos I", carrera: "3er año, 1er cuatrimestre de la Lic. en Sistemas de Información (Plan 2023)" },
+      { id: 14, nombre: "Dra. GÓMEZ, Silvina Patricia", dni: "26.998.123", jerarquia: "Prof. Ord. Adjunto", dedicacion: "simple", caracter: "regular", codigo: "19.340/2", depto: "Museo de Ciencias Naturales", estado: "activo", horas: 10, ptsPrevios: 12, catedra: "Paleontología de Vertebrados", carrera: "4to año, 2do cuatrimestre de la Lic. en Biología (Plan 2012)" },
+      { id: 15, nombre: "Téc. MORALES, Sebastián Andrés", dni: "38.223.456", jerarquia: "Auxiliar de 1ra", dedicacion: "simple", caracter: "interino", codigo: "24.510/1", depto: "Dpto. de Informática", estado: "activo", horas: 10, ptsPrevios: 6, catedra: "Desarrollo Web Full Stack", carrera: "2do año, 2do cuatrimestre de la Tecnicatura Univ. en Programación Web (Plan 2023)" },
+      { id: 16, nombre: "Dr. ACOSTA, Guillermo Javier", dni: "24.765.432", jerarquia: "Prof. Ord. Titular", dedicacion: "exclusiva", caracter: "regular", codigo: "17.650/1", depto: "Observatorio Astronómico", estado: "activo", horas: 40, ptsPrevios: 0, catedra: "Astrofísica Estelar", carrera: "4to año, 2do cuatrimestre de la Lic. en Astronomía (Plan 2020)" },
+      { id: 17, nombre: "Lic. RUÍZ, Camila Victoria", dni: "35.890.123", jerarquia: "Prof. Ord. JTP", dedicacion: "semiexclusiva", caracter: "suplente constituido", codigo: "23.780/1", depto: "Dpto. de Geología", estado: "activo", horas: 20, ptsPrevios: 0, catedra: "Hidrogeología Ambiental", carrera: "4to año, 1er cuatrimestre de la Lic. en Ciencias Geológicas (Plan 2023)" },
+      { id: 18, nombre: "Mg. ORTIZ, Fernando Gabriel", dni: "31.234.890", jerarquia: "Prof. Ord. Adjunto", dedicacion: "simple", caracter: "interino", codigo: "22.905/1", depto: "Dpto. de Informática", estado: "activo", horas: 10, ptsPrevios: 12, catedra: "Ingeniería de Software II", carrera: "3er año, 2do cuatrimestre de la Lic. en Sistemas de Información (Plan 2023)" }
+    ];
+
+    const CADENAS = [
+      {
+        unidad: "Departamento de Informática · Cadena #1 (Cascada de 3 niveles)",
+        pasos: [
+          { rol: "Titular en licencia", persona: "Dr. MENDOZA, Carlos Alberto", cargo: "Prof. Ord. Titular · Exclusiva · Cód. 20.114/1" },
+          { rol: "Reemplazo Nivel 1", persona: "Mg. RIVAS, Valeria Soledad", cargo: "Asume Prof. Ord. Adjunto · Semiexclusiva · Cód. 20.114/1 (deja en licencia Cód. 21.402/2)" },
+          { rol: "Reemplazo Nivel 2", persona: "Ing. QUIROGA, Martín Esteban", cargo: "Asume Prof. Ord. JTP · Simple · Cód. 21.402/2" }
+        ]
+      },
+      {
+        unidad: "Dpto. de Geofísica, Astronomía y Física · Cadena #2 (2 niveles)",
+        pasos: [
+          { rol: "Titular en licencia", persona: "Dr. CASTRO, Hernán Patricio", cargo: "Prof. Ord. Titular · Semiexclusiva · Cód. 18.774/2" },
+          { rol: "Reemplazo Nivel 1", persona: "Dra. PÉREZ, Mariana Inés", cargo: "Asume Prof. Ord. Adjunto · Semiexclusiva · Cód. 18.774/2" }
+        ]
+      }
+    ];
+
+    let TANDA = [];
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['redactor', 'cadenas', 'fichas', 'tanda'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== id);
+      });
+    }
+
+    function cargarDocente(id) {
+      const f = FICHAS.find(x => x.id == id);
+      if (!f) return;
+      document.getElementById('f-nombre').value = f.nombre;
+      document.getElementById('f-dni').value = f.dni;
+      document.getElementById('f-depto').value = f.depto;
+      document.getElementById('f-jerarquia').value = f.jerarquia;
+      document.getElementById('f-dedicacion').value = f.dedicacion;
+      document.getElementById('f-codigo').value = f.codigo;
+      document.getElementById('f-catedra').value = f.catedra;
+      document.getElementById('f-carrera').value = f.carrera;
+      document.getElementById('f-horas').value = f.horas;
+      document.getElementById('f-pts-previos').value = f.ptsPrevios;
+      renderDespacho();
+    }
+
+    function numLetras(n) {
+      const map = { 5: "CINCO", 10: "DIEZ", 15: "QUINCE", 20: "VEINTE", 25: "VEINTICINCO", 30: "TREINTA", 40: "CUARENTA" };
+      return map[n] || String(n);
+    }
+
+    function renderDespacho() {
+      const expte = document.getElementById('f-expte').value;
+      const depto = document.getElementById('f-depto').value;
+      const fs = document.getElementById('f-fs').value;
+      const nombre = document.getElementById('f-nombre').value;
+      const dni = document.getElementById('f-dni').value;
+      const accion = document.getElementById('f-accion').value;
+      const jerarquia = document.getElementById('f-jerarquia').value;
+      const ded = document.getElementById('f-dedicacion').value;
+      const codigo = document.getElementById('f-codigo').value;
+      const desde = document.getElementById('f-desde').value;
+      const hasta = document.getElementById('f-hasta').value;
+      const catedra = document.getElementById('f-catedra').value;
+      const carrera = document.getElementById('f-carrera').value;
+      const horas = parseInt(document.getElementById('f-horas').value || '0', 10);
+      const ptsPrevios = parseInt(document.getElementById('f-pts-previos').value || '0', 10);
+
+      document.getElementById('preview-box').style.borderTopColor = colorUnidad(depto);
+
+      const reqHoras = ded === 'simple' ? 10 : (ded === 'semiexclusiva' ? 20 : 40);
+      const ptsCargo = ded === 'simple' ? 6 : (ded === 'semiexclusiva' ? 12 : 24);
+      const ptsTotal = ptsPrevios + ptsCargo;
+
+      const ruleH = document.getElementById('rule-horas');
+      if (horas === reqHoras) {
+        ruleH.className = 'rule-box rule-ok';
+        ruleH.textContent = `✓ ${horas} de ${reqHoras} horas: coincide con la dedicación ${ded}`;
+      } else {
+        ruleH.className = 'rule-box rule-warn';
+        ruleH.textContent = `⚠ Atención: ${horas} horas asignadas, pero la dedicación ${ded} requiere ${reqHoras} horas`;
+      }
+
+      const ruleC = document.getElementById('rule-compat');
+      if (ptsTotal <= 24) {
+        ruleC.className = 'rule-box rule-ok';
+        ruleC.textContent = `✓ Compatibilidad horaria: ${ptsTotal} de 24 puntos máximos en la institución (${ptsPrevios} previos + ${ptsCargo} este cargo)`;
+      } else {
+        ruleC.className = 'rule-box rule-warn';
+        ruleC.textContent = `⚠ Excede incompatibilidad horaria: ${ptsTotal} de 24 puntos máximos (${ptsPrevios} previos + ${ptsCargo} este cargo)`;
+      }
+
+      const caracterTexto = accion.includes('SUPLENTE CONSTITUIDO') ? 'suplente constituido' :
+                            accion.includes('SUPLENTE REEMPLAZANTE') ? 'suplente reemplazante' : 'interino';
+
+      const html = `
+        <p style="font-size:0.82rem; color:#475569; margin-bottom:0.2rem;">Coordinación Académica · Gestión de Planta Docente (Demo Sintética)</p>
+        <p><strong><em>Expte: ${expte}</em></strong></p>
+        <p><strong><em>Dirección Académica:</em></strong></p>
+        <p>Vistas las actuaciones que obran en el expediente de referencia por el cual el ${depto} solicita la <strong>${accion}</strong> de <strong>${nombre}; Doc.: ${dni}</strong> en un cargo de ${jerarquia}, dedicación ${ded}, carácter ${caracterTexto}, código ${codigo}.</p>
+        <p>Que a fs. ${fs} el Área de Personal sugiere dar curso al pedido realizado por el ${depto}.</p>
+        <p>La Coordinación Académica sugiere lo siguiente:</p>
+        <p><strong>DESIGNAR</strong> con efecto al ${desde} y hasta el ${hasta} a <strong>${nombre}; Doc.: ${dni}</strong> en un cargo de ${jerarquia}, dedicación ${ded}, carácter ${caracterTexto}, código ${codigo} con el siguiente detalle de funciones y dedicaciones horarias:</p>
+        <p style="padding-left:1rem; border-left:3px solid ${colorUnidad(depto)};">• <strong>Funciones docentes</strong> en la cátedra “${catedra}”, correspondiente al ${carrera}, con un crédito horario de <strong>${horas} (${numLetras(horas)}) horas semanales</strong>.</p>
+        <p>Correspondería <strong>EMITIR ACTO RESOLUTIVO</strong> que avale lo actuado en el expediente.</p>
+        <p style="margin-top:1.5rem;">Atentamente,</p>
+      `;
+      document.getElementById('preview-box').innerHTML = html;
+    }
+
+    function agregarTanda() {
+      const expte = document.getElementById('f-expte').value;
+      const nombre = document.getElementById('f-nombre').value;
+      const codigo = document.getElementById('f-codigo').value;
+      const depto = document.getElementById('f-depto').value;
+      const html = document.getElementById('preview-box').innerHTML;
+      TANDA.push({ expte, nombre, codigo, depto, html });
+      actualizarTandaUI();
+      alert(`Despacho de ${nombre} (Expte. ${expte}) agregado a la tanda.`);
+    }
+
+    function actualizarTandaUI() {
+      document.getElementById('tanda-count').textContent = TANDA.length;
+      document.getElementById('tanda-total-label').textContent = TANDA.length;
+      const list = document.getElementById('tanda-list');
+      if (!TANDA.length) {
+        list.innerHTML = '<p style="color:var(--muted); font-size:0.9rem;">La tanda está vacía.</p>';
+        return;
+      }
+      list.innerHTML = TANDA.map((item, idx) => `
+        <div class="ficha-card" style="border-left-color:${colorUnidad(item.depto)};">
+          <div>
+            <strong>#${idx + 1} · Expte. ${item.expte}</strong> — ${item.nombre} <span class="tag">Cód. ${item.codigo}</span>
+          </div>
+          <button class="btn btn-outline" onclick="TANDA.splice(${idx}, 1); actualizarTandaUI();">Quitar</button>
+        </div>
+      `).join('');
+    }
+
+    function vaciarTanda() {
+      TANDA = [];
+      actualizarTandaUI();
+    }
+
+    function descargarTanda() {
+      if (!TANDA.length) return alert("Agregá al menos un despacho a la tanda primero.");
+      const contenido = TANDA.map(t => `<div style="page-break-after: always;">${t.html}</div>`).join('<hr/>');
+      const doc = `<html><head><meta charset="utf-8"></head><body>${contenido}</body></html>`;
+      const blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Tanda_Despachos_Sandbox.doc';
+      a.click();
+    }
+
+    function copiarDespacho() {
+      const texto = document.getElementById('preview-box').innerText;
+      navigator.clipboard.writeText(texto);
+      alert("Texto del despacho copiado al portapapeles.");
+    }
+
+    function renderFichas() {
+      const q = (document.getElementById('buscador-fichas').value || '').toLowerCase();
+      const filtradas = FICHAS.filter(f =>
+        f.nombre.toLowerCase().includes(q) || f.depto.toLowerCase().includes(q) || f.codigo.toLowerCase().includes(q)
+      );
+      document.getElementById('fichas-list').innerHTML = filtradas.map(f => `
+        <div class="ficha-card" style="border-left-color:${colorUnidad(f.depto)};">
+          <div>
+            <strong>${f.nombre}</strong>
+            ${f.estado === 'licencia' ? '<span class="tag tag-lic">EN LICENCIA</span>' : '<span class="tag">ACTIVO</span>'}
+            <div style="font-size:0.85rem; color:var(--muted); margin-top:0.25rem;">
+              ${f.jerarquia} · ${f.dedicacion} · ${f.caracter} · Cód. <strong>${f.codigo}</strong> · <strong>${f.depto}</strong>
+            </div>
+            <div style="font-size:0.83rem; margin-top:0.35rem;">• ${f.catedra} (${f.horas} hs/sem)</div>
+          </div>
+          <button class="btn btn-outline" onclick="cargarDocente(${f.id}); switchTab('redactor', document.querySelector('.tab-btn'));">Usar en Redactor</button>
+        </div>
+      `).join('');
+    }
+
+    function renderCadenas() {
+      document.getElementById('cadenas-list').innerHTML = CADENAS.map(c => `
+        <div class="chain-card" style="border-left-color:${colorUnidad(c.unidad)};">
+          <strong>${c.unidad}</strong>
+          ${c.pasos.map(p => `
+            <div class="chain-step">
+              <span class="tag">${p.rol}</span>
+              <span><strong>${p.persona}</strong> — ${p.cargo}</span>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    const sel = document.getElementById('select-docente');
+    FICHAS.forEach(f => {
+      const opt = document.createElement('option');
+      opt.value = f.id;
+      opt.textContent = `${f.nombre} (${f.jerarquia} · Cód. ${f.codigo})`;
+      sel.appendChild(opt);
+    });
+    renderDespacho();
+    renderFichas();
+    renderCadenas();
+  </script>
+</body>
+</html>
